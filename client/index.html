@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOUCHBLUE - The BLUE Grass</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="container">
+                <h1 class="title">TOUCHBLUE</h1>
+                <p class="subtitle">Connect. Talk. Reveal.</p>
+                <div class="loading-spinner"></div>
+                <p>Connecting...</p>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="container">
+                <div class="logo">
+                    <h1 class="title">TOUCHBLUE</h1>
+                    <p class="tagline">🎮 Connect. Play. Reveal. 🎮</p>
+                </div>
+                
+                <div class="user-info">
+                    <p>You are: <span id="pseudo-name" class="highlight"></span></p>
+                    <p>Tier: <span id="user-tier" class="highlight">Free</span></p>
+                    <p>Matches today: <span id="matches-today">0</span> / <span id="matches-limit">10</span></p>
+                </div>
+
+                <div class="menu-buttons">
+                    <button id="find-match-btn" class="btn btn-primary">
+                        FIND STRANGER
+                    </button>
+                    
+                    <div class="divider">or</div>
+                    
+                    <button id="sign-in-btn" class="btn btn-secondary" >
+                        SIGN IN WITH GOOGLE
+                    </button>
+                </div>
+
+                <div class="upgrade-section">
+                    <button id="upgrade-btn" class="btn btn-tertiary" disabled>
+                        ⭐ UPGRADE TO PREMIUM β
+                    </button>
+                </div>
+
+                <div class="stats-section">
+                    <button id="leaderboard-btn" class="btn btn-small">
+                        📊 VIEW LEADERBOARDS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matchmaking Screen -->
+        <div id="matchmaking-screen" class="screen">
+            <div class="container">
+                <h2>FINDING STRANGER...</h2>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <p class="searching-text">Searching the internet...</p>
+                <p class="queue-info">Queue position: <span id="queue-position">-</span></p>
+                
+                <button id="cancel-match-btn" class="btn btn-secondary">
+                    CANCEL
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div id="chat-screen" class="screen">
+            <div class="chat-container">
+                <!-- Header -->
+                <div class="chat-header">
+                    <div class="header-left">
+                        <span id="turn-indicator" class="turn-indicator"></span>
+                    </div>
+                    <div class="header-right">
+                        <!-- PLAYGROUND TOOLBAR -->
+                        <div class="playground-toolbar">
+                            <button id="open-music-btn" class="tool-btn" title="Music Jam">🎹</button>
+                            <button id="open-draw-btn" class="tool-btn" title="Quick Draw">🎨</button>
+                            <button id="open-art-btn" class="tool-btn" title="Charm Shop">✨</button>
+                        </div>
+                        <button id="exit-chat-btn" class="btn-icon" title="Exit">❌</button>
+                    </div>
+                </div>
+
+                <!-- 1. MUSIC PLAYGROUND OVERLAY -->
+                <div id="music-playground" class="playground-overlay">
+                    <div class="playground-window">
+                        <div class="playground-header">
+                            <span>MUSIC PLAYGROUND</span>
+                            <button id="close-music-btn" class="close-btn">X</button>
+                        </div>
+                        <div class="playground-body">
+                            <div class="dj-controls">
+                                <div class="control-group">
+                                    <label>FILTER</label>
+                                    <input type="range" id="synth-filter" min="100" max="5000" value="2000">
+                                </div>
+                                <div class="scratch-container">
+                                    <div id="scratch-disc" class="vinyl">
+                                        <div class="vinyl-label">TOUCHBLUE</div>
+                                    </div>
+                                </div>
+                                <div class="beat-maker">
+                                    <div class="sequencer-labels">
+                                        <span class="label">HAT</span>
+                                        <span class="label">SNR</span>
+                                        <span class="label">KIK</span>
+                                    </div>
+                                    <div id="sequencer" class="sequencer-grid multi-row"></div>
+                                </div>
+                            </div>
+                            <div id="piano-keyboard" class="keyboard"></div>
+                            <p class="key-hint">A W S E D F T G Y H U J</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. QUICK DRAW PLAYGROUND OVERLAY -->
+                <div id="draw-playground" class="playground-overlay">
+                    <div class="playground-window">
+                        <div class="playground-header">
+                            <span>PIXEL DRAW</span>
+                            <button id="close-draw-btn" class="close-btn">X</button>
+                        </div>
+                        <div class="playground-body draw-layout">
+                            <div id="pixel-grid" class="pixel-grid"></div>
+                            <div class="draw-sidebar">
+                                <div class="color-picker">
+                                    <div class="color active" style="background:#fff" data-color="#fff"></div>
+                                    <div class="color" style="background:#ff4a4a" data-color="#ff4a4a"></div>
+                                    <div class="color" style="background:#4aff4a" data-color="#4aff4a"></div>
+                                    <div class="color" style="background:#4a4aff" data-color="#4a4aff"></div>
+                                    <div class="color" style="background:#fbff00" data-color="#fbff00"></div>
+                                    <div class="color" style="background:#000" data-color="#000"></div>
+                                </div>
+                                <button id="clear-draw-btn" class="btn-small">WIPE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ART SHOP PLAYGROUND OVERLAY -->
+                <div id="art-playground" class="playground-overlay">
+                    <div class="playground-window">
+                        <div class="playground-header">
+                            <span>CHARM SHOP</span>
+                            <button id="close-art-btn" class="close-btn">X</button>
+                        </div>
+                        <div class="playground-body shop-layout">
+                            <div class="inventory">
+                                <div class="charm-item" data-id="ghost">👻</div>
+                                <div class="charm-item" data-id="heart">💖</div>
+                                <div class="charm-item" data-id="sparkle">✨</div>
+                                <div class="charm-item" data-id="star">⭐</div>
+                            </div>
+                            <div id="charm-stage" class="charm-stage">
+                                <p class="stage-label">DRAG TO STAGE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversation Log -->
+                <div id="conversation-log" class="conversation-log"></div>
+
+                <!-- Input Area (Word Builder) -->
+                <div id="input-area" class="input-area"></div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="container">
+                <h2>LEADERBOARDS</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="questions">Questions</button>
+                    <button class="tab-btn" data-tab="assets">Assets</button>
+                </div>
+                <div id="questions-leaderboard" class="tab-content active">
+                    <h3>Most Asked Questions</h3>
+                    <div id="questions-list" class="leaderboard-list"></div>
+                </div>
+                <div id="assets-leaderboard" class="tab-content">
+                    <h3>Most Used Memes</h3>
+                    <div id="assets-list" class="leaderboard-list"></div>
+                </div>
+                <button id="back-from-leaderboard-btn" class="btn btn-secondary">BACK</button>
+            </div>
+        </div>
+    </div>
+
+<!-- Socket.io -->
+
+    <!-- SCRIPTS LOADING ORDER -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/shared/constants/index.js"></script>
+    
+    <!-- Utilities (Added these 3 lines) -->
+    <script src="/js/connection-status.js"></script>
+    <script src="/js/socket-manager.js"></script>
+    
+    <!-- Mini-Game Modules -->
+    <script src="/js/playgrounds/music.js"></script>
+    <script src="/js/playgrounds/draw.js"></script>
+    <!-- Playground Manager (Depends on modules above) -->
+    <script src="/js/playgrounds/manager.js"></script>
+    
+    <!-- Main App Logic (Depends on Manager and Utilities) -->
+    <script src="/js/app.js"></script>
+</html>
